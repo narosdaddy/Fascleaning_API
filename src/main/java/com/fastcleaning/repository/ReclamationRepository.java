@@ -5,6 +5,7 @@ import com.fastcleaning.model.Reclamation.PrioriteReclamation;
 import com.fastcleaning.model.Reclamation.StatutReclamation;
 import com.fastcleaning.model.Reclamation.TypeReclamation;
 import com.fastcleaning.model.Utilisateur;
+import com.fastcleaning.model.PointCollecte;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,6 +19,8 @@ public interface ReclamationRepository extends JpaRepository<Reclamation, Long> 
     
     List<Reclamation> findByUtilisateur(Utilisateur utilisateur);
     
+    List<Reclamation> findByPointCollecte(PointCollecte pointCollecte);
+    
     List<Reclamation> findByStatut(StatutReclamation statut);
     
     List<Reclamation> findByPriorite(PrioriteReclamation priorite);
@@ -27,6 +30,8 @@ public interface ReclamationRepository extends JpaRepository<Reclamation, Long> 
     List<Reclamation> findByAgentAssigne(Utilisateur agentAssigne);
     
     List<Reclamation> findByUtilisateurAndStatut(Utilisateur utilisateur, StatutReclamation statut);
+    
+    List<Reclamation> findByDateCreationAfter(LocalDateTime date);
     
     @Query("SELECT r FROM Reclamation r WHERE r.dateCreation BETWEEN :debut AND :fin")
     List<Reclamation> findByPeriode(@Param("debut") LocalDateTime debut, @Param("fin") LocalDateTime fin);

@@ -52,7 +52,11 @@ public class UtilisateurService {
             throw new RuntimeException("L'email existe déjà");
         }
         
-        utilisateur.setPassword(passwordEncoder.encode(utilisateur.getPassword()));
+        // S'assurer que le mot de passe est encodé
+        if (utilisateur.getPassword() != null && !utilisateur.getPassword().isEmpty()) {
+            utilisateur.setPassword(passwordEncoder.encode(utilisateur.getPassword()));
+        }
+        
         utilisateur.setDateCreation(LocalDateTime.now());
         utilisateur.setActif(true);
         

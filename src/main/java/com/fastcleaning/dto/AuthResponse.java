@@ -1,21 +1,49 @@
 package com.fastcleaning.dto;
 
 import com.fastcleaning.model.Utilisateur;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class AuthResponse {
     
     private String token;
     private String type = "Bearer";
-    private Utilisateur user;
+    private Utilisateur utilisateur;
     
-    public AuthResponse(String token, Utilisateur user) {
+    // Constructeurs
+    public AuthResponse() {}
+    
+    public AuthResponse(String token, Utilisateur utilisateur) {
         this.token = token;
-        this.user = user;
+        this.utilisateur = utilisateur;
+    }
+    
+    public AuthResponse(String token, String type, Utilisateur utilisateur) {
+        this.token = token;
+        this.type = type;
+        this.utilisateur = utilisateur;
+    }
+    
+    // Getters et Setters
+    public String getToken() {
+        return token;
+    }
+    
+    public void setToken(String token) {
+        this.token = token;
+    }
+    
+    public String getType() {
+        return type;
+    }
+    
+    public void setType(String type) {
+        this.type = type;
+    }
+    
+    public Utilisateur getUtilisateur() {
+        return utilisateur;
+    }
+    
+    public void setUtilisateur(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
     }
 } 

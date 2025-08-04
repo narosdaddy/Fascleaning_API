@@ -1,13 +1,7 @@
 package com.fastcleaning.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class LoginRequest {
     
     @NotBlank(message = "Le nom d'utilisateur est requis")
@@ -15,4 +9,29 @@ public class LoginRequest {
     
     @NotBlank(message = "Le mot de passe est requis")
     private String password;
+    
+    // Constructeurs
+    public LoginRequest() {}
+    
+    public LoginRequest(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+    
+    // Getters et Setters
+    public String getUsername() {
+        return username;
+    }
+    
+    public void setUsername(String username) {
+        this.username = username;
+    }
+    
+    public String getPassword() {
+        return password;
+    }
+    
+    public void setPassword(String password) {
+        this.password = password;
+    }
 } 

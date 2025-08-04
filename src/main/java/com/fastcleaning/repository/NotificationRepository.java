@@ -21,10 +21,16 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
     
     List<Notification> findByType(TypeNotification type);
     
+    List<Notification> findByStatut(StatutNotification statut);
+    
+    List<Notification> findByDateCreationAfter(LocalDateTime date);
+    
     @Query("SELECT n FROM Notification n WHERE n.utilisateur = :utilisateur AND n.dateCreation >= :date")
     List<Notification> findByUtilisateurAndDateRecente(@Param("utilisateur") Utilisateur utilisateur, 
                                                        @Param("date") LocalDateTime date);
     
     @Query("SELECT COUNT(n) FROM Notification n WHERE n.utilisateur = :utilisateur AND n.statut = 'NON_LUE'")
     Long countNonLuesByUtilisateur(@Param("utilisateur") Utilisateur utilisateur);
+    
+    Long countByUtilisateurAndStatut(Utilisateur utilisateur, StatutNotification statut);
 } 

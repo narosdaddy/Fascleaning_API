@@ -59,9 +59,19 @@ public class WebSecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> 
-                auth.requestMatchers("/auth/**").permitAll()
-                    .requestMatchers("/h2-console/**").permitAll()
+                auth.requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers("/api/test/**").permitAll()
+                    .requestMatchers("/ws/**").permitAll()
+                    .requestMatchers("/h2-console/**").permitAll()
+                    .requestMatchers("/api/utilisateurs/**").authenticated()
+                    .requestMatchers("/api/collectes/**").authenticated()
+                    .requestMatchers("/api/tournees/**").authenticated()
+                    .requestMatchers("/api/points-collecte/**").authenticated()
+                    .requestMatchers("/api/reclamations/**").authenticated()
+                    .requestMatchers("/api/notifications/**").authenticated()
+                    .requestMatchers("/api/geolocalisation/**").authenticated()
+                    .requestMatchers("/api/export/**").authenticated()
+                    .requestMatchers("/api/upload/**").authenticated()
                     .anyRequest().authenticated()
             );
 
@@ -76,12 +86,14 @@ public class WebSecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOriginPatterns(Arrays.asList("*"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("authorization", "content-type", "x-auth-token"));
+        configuration.setAllowedHeaders(Arrays.asList("authorization", "content-type", "x-auth-token", "Access-Control-Allow-Origin", "Access-Control-Allow-Methods", "Access-Control-Allow-Headers"));
         configuration.setExposedHeaders(Arrays.asList("x-auth-token"));
         configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L); // Cache preflight requests for 1 hour
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
+        source.registerCorsConfiguration("/ws/**", configuration); // Configuration spécifique pour WebSocket
         return source;
     }
 } 

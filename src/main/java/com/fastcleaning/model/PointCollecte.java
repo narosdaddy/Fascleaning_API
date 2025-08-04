@@ -3,17 +3,11 @@ package com.fastcleaning.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "points_collecte")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class PointCollecte {
     
     @Id
@@ -61,4 +55,105 @@ public class PointCollecte {
         ORGANIQUE,
         DANGEREUX
     }
+
+    // Constructeurs
+    public PointCollecte() {}
+
+    // Getters et Setters
+    public Long getId() {
+        return id;
+    }
+    
+    public void setId(Long id) {
+        this.id = id;
+    }
+    
+    public String getNom() {
+        return nom;
+    }
+    
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+    
+    public String getAdresse() {
+        return adresse;
+    }
+    
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
+    
+    public Double getLatitude() {
+        return latitude;
+    }
+    
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+    
+    public Double getLongitude() {
+        return longitude;
+    }
+    
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+    
+    public String getDescription() {
+        return description;
+    }
+    
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    
+    public TypeDechet getTypeDechet() {
+        return typeDechet;
+    }
+    
+    public void setTypeDechet(TypeDechet typeDechet) {
+        this.typeDechet = typeDechet;
+    }
+    
+    public Integer getCapaciteMax() {
+        return capaciteMax;
+    }
+    
+    public void setCapaciteMax(Integer capaciteMax) {
+        this.capaciteMax = capaciteMax;
+    }
+    
+    public Integer getNiveauRemplissage() {
+        return niveauRemplissage;
+    }
+    
+    public void setNiveauRemplissage(Integer niveauRemplissage) {
+        this.niveauRemplissage = niveauRemplissage;
+    }
+    
+    public LocalDateTime getDateCreation() {
+        return dateCreation;
+    }
+    
+    public void setDateCreation(LocalDateTime dateCreation) {
+        this.dateCreation = dateCreation;
+    }
+    
+    public LocalDateTime getDerniereCollecte() {
+        return derniereCollecte;
+    }
+    
+    public void setDerniereCollecte(LocalDateTime derniereCollecte) {
+        this.derniereCollecte = derniereCollecte;
+    }
+    
+    public boolean isActif() {
+        return actif;
+    }
+    
+    public void setActif(boolean actif) {
+        this.actif = actif;
+    }
+    
 } 

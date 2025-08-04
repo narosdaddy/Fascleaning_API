@@ -81,6 +81,13 @@ public class PointCollecteController {
         return ResponseEntity.ok(pointsCollecte);
     }
     
+    @GetMapping("/statistiques")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('AGENT')")
+    public ResponseEntity<Object> getStatistiquesPointsCollecte() {
+        Object statistiques = pointCollecteService.getStatistiquesPointsCollecte();
+        return ResponseEntity.ok(statistiques);
+    }
+    
     // Endpoints accessibles uniquement aux ADMIN
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")

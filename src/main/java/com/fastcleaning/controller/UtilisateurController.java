@@ -58,12 +58,32 @@ public class UtilisateurController {
     
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Utilisateur> createUtilisateur(@RequestBody Utilisateur utilisateur) {
+    public ResponseEntity<?> createUtilisateur(@RequestBody Utilisateur utilisateur) {
         try {
+            // Validation des champs requis
+            if (utilisateur.getUsername() == null || utilisateur.getUsername().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("Le nom d'utilisateur est requis");
+            }
+            if (utilisateur.getPassword() == null || utilisateur.getPassword().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("Le mot de passe est requis");
+            }
+            if (utilisateur.getNom() == null || utilisateur.getNom().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("Le nom est requis");
+            }
+            if (utilisateur.getPrenom() == null || utilisateur.getPrenom().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("Le prénom est requis");
+            }
+            if (utilisateur.getEmail() == null || utilisateur.getEmail().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("L'email est requis");
+            }
+            if (utilisateur.getRole() == null) {
+                return ResponseEntity.badRequest().body("Le rôle est requis");
+            }
+            
             Utilisateur createdUtilisateur = utilisateurService.createUtilisateur(utilisateur);
             return ResponseEntity.ok(createdUtilisateur);
         } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
     

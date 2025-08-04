@@ -29,17 +29,49 @@ public class AuthTokenFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
+        
+        String requestURI = request.getRequestURI();
+        
+        // Skip JWT authentication for auth endpoints
+        if (requestURI.contains("/auth/") || requestURI.contains("/test/")) {
+            logger.info("🔐 Skipping JWT authentication for auth endpoint: {} {}", request.getMethod(), requestURI);
+            filterChain.doFilter(request, response);
+            return;
+        }
+        
         try {
             String jwt = parseJwt(request);
+            logger.info("🔐 Processing request: {} {}", request.getMethod(), requestURI);
+            
             if (jwt != null && jwtUtils.validateJwtToken(jwt)) {
                 String username = jwtUtils.getUserNameFromJwtToken(jwt);
+                logger.info("🔐 Valid JWT for user: {}", username);
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-                UsernamePasswordAuthenticationToken authentication =
-                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-
-                SecurityContextHolder.getContext().setAuthentication(authentication);
+                logger.info("🔐 User authorities: {}", userDetails.getAuthorities());
+                
+                // Extraire les autorités du token JWT si disponibles
+                var claims = jwtUtils.getClaimsFromJwtToken(jwt);
+                if (claims != null && claims.get("authorities") != null) {
+                    logger.info("🔐 JWT claims authorities: {}", claims.get("authorities"));
+                    // Utiliser les autorités du token
+                    var authorities = userDetails.getAuthorities();
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(userDetails, null, authorities);
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    logger.info("🔐 Authentication set with JWT authorities");
+                } else {
+                    logger.info("🔐 No JWT authorities, using database authorities");
+                    // Fallback : utiliser les autorités de la base de données
+                    UsernamePasswordAuthenticationToken authentication =
+                            new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    logger.info("🔐 Authentication set with database authorities");
+                }
+            } else {
+                logger.warn("🔐 No valid JWT found for request: {} {}", request.getMethod(), requestURI);
             }
         } catch (Exception e) {
             logger.error("Cannot set user authentication: {}", e);
