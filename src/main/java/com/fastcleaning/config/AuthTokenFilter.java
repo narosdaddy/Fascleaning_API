@@ -33,7 +33,7 @@ public class AuthTokenFilter extends OncePerRequestFilter {
         String requestURI = request.getRequestURI();
         
         // Skip JWT authentication for auth endpoints
-        if (requestURI.contains("/auth/") || requestURI.contains("/test/")) {
+        if (requestURI.contains("/auth") || requestURI.contains("/test")) {
             logger.info("🔐 Skipping JWT authentication for auth endpoint: {} {}", request.getMethod(), requestURI);
             filterChain.doFilter(request, response);
             return;
